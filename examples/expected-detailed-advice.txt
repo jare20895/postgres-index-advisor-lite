@@ -1,0 +1,3 @@
+suggest: CREATE INDEX ON orders (status); for query audit_orders_by_status
+redundant: index (lower(email)) on users is covered by (lower(email)) INCLUDE (display_name)
+redundant: index (status) WHERE deleted_at IS NULL on orders is covered by (status, created_at) WHERE deleted_at IS NULL

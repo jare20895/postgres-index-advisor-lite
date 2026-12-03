@@ -1,0 +1,27 @@
+{
+  "tables": [
+    {
+      "name": "users",
+      "indexes": [
+        {"columns": ["lower(email)"], "include": ["display_name"]},
+        {"columns": ["lower(email)"]},
+        ["created_at"]
+      ]
+    },
+    {
+      "name": "orders",
+      "indexes": [
+        {"columns": ["status"], "where": "deleted_at IS NULL"},
+        {"columns": ["status", "created_at"], "where": "deleted_at IS NULL"},
+        {"columns": ["customer_id"], "include": ["total"]},
+        ["customer_id", "created_at"]
+      ]
+    }
+  ],
+  "queries": [
+    {"name": "login_lookup", "table": "users", "filter": ["lower(email)"]},
+    {"name": "open_orders_by_status", "table": "orders", "filter": ["status"], "order": ["created_at"], "where": ["deleted_at IS NULL"]},
+    {"name": "audit_orders_by_status", "table": "orders", "filter": ["status"]},
+    {"name": "orders_for_customer", "table": "orders", "filter": ["customer_id"], "order": ["created_at"]}
+  ]
+}

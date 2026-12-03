@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: postgres-index-advisor-lite
+abstract: "Read slow-query samples and suggest candidate indexes with clear caveats and confidence notes."
+authors:
+  - name: "Justin Are"
+license: MIT
+repository-code: https://github.com/jare20895/postgres-index-advisor-lite

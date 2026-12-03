@@ -1,0 +1,2 @@
+suggest: CREATE INDEX ON orders (status, created_at); for query orders_by_status
+redundant: index (customer_id) on orders is covered by (customer_id, created_at)

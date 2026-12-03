@@ -1,0 +1,13 @@
+{
+  "tables": [
+    {"name": "orders", "indexes": [["id"], ["customer_id"], ["customer_id", "created_at"]]},
+    {"name": "events", "indexes": [["tenant_id", "kind"]]},
+    {"name": "users", "indexes": [["email"]]}
+  ],
+  "queries": [
+    {"name": "orders_by_customer", "table": "orders", "filter": ["customer_id"], "order": ["created_at"]},
+    {"name": "orders_by_status", "table": "orders", "filter": ["status"], "order": ["created_at"]},
+    {"name": "recent_events", "table": "events", "filter": ["tenant_id"], "order": ["created_at"]},
+    {"name": "user_lookup", "table": "users", "filter": ["email"]}
+  ]
+}
